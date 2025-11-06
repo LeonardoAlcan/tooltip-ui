@@ -1,0 +1,55 @@
+body {
+    font-family: "Roboto", sans-serif;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.nav-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.tooltip {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background-color: #000;
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    white-space: nowrap;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+}
+
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -10px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #000 transparent transparent transparent;
+}
+
+.nav-container:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+nav {
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+}
